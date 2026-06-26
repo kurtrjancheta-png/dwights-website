@@ -1,7 +1,8 @@
 // --- Data Models ---
 const products = [
-    { id: 'c1', name: 'Signature Chocolate Chip', price: 150, image: 'images/choc_chip_cookie_1782439370856.png' },
-    { id: 'c2', name: 'White Choc Macadamia', price: 180, image: 'images/macadamia_cookie_1782439381954.png' }
+    { id: 'c1', name: 'Classic Chocolate Chip', price: 35, image: 'images/classic_choc_chip.png' },
+    { id: 'c2', name: 'Biscoff delight', price: 55, image: 'images/biscoff_delight.png' },
+    { id: 'c3', name: 'Classic Matcha', price: 45, image: 'images/classic_matcha.png' }
 ];
 
 const reviews = [
