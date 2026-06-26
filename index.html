@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DWIGHT'S Cookies</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">DWIGHT'S<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" id="open-cart-btn">
+                🛒 Cart <span id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="subtitle">Freshly baked every day</p>
+            <h1>Delicious Cookies<br>For You</h1>
+            <p class="desc">Far far away, behind the word mountains, from the countries Vokalia and Consonantia...</p>
+            <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView()">Order It Now</button>
+        </div>
+        <div class="hero-image-container">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <img src="images/hero_cookie_1782439356083.png" alt="Delicious Cookie" class="hero-img floating">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="section-header">
+            <p class="subtitle">Our collection</p>
+            <h2>Fresh cookies with premium chocolate</h2>
+        </div>
+        <div class="product-grid" id="product-list">
+            <!-- Rendered via JS -->
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="section-header">
+            <h2>What our customers say</h2>
+        </div>
+        <div class="review-grid" id="review-list">
+            <!-- Rendered via JS -->
+        </div>
+        <div class="add-review">
+            <h3>Leave a Review</h3>
+            <form id="review-form">
+                <div class="input-group">
+                    <label>Name (Optional, leave blank for Anonymous)</label>
+                    <input type="text" id="review-name" placeholder="Anonymous">
+                </div>
+                <div class="input-group">
+                    <label>Rating</label>
+                    <select id="review-rating" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                        <option value="3">⭐⭐⭐ (3/5)</option>
+                        <option value="2">⭐⭐ (2/5)</option>
+                        <option value="1">⭐ (1/5)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Comment</label>
+                    <textarea id="review-text" rows="3" required placeholder="Tell us how much you loved the cookies!"></textarea>
+                </div>
+                <button type="submit" class="primary-btn">Submit Review</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-cart-btn">&times;</button>
+            <h2>Your Cart</h2>
+            <div class="cart-items" id="cart-items-container">
+                <!-- Cart items here -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: <span id="cart-total-price">₱0.00</span></h3>
+            </div>
+            
+            <div class="checkout-section">
+                <h3>Delivery Details (Isabela Only)</h3>
+                <form id="checkout-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email (For Order Confirmation)</label>
+                            <input type="email" id="customer-email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Municipality / City</label>
+                            <select id="municipality" required>
+                                <option value="">Select Municipality</option>
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Barangay</label>
+                            <select id="barangay" required disabled>
+                                <option value="">Select Barangay first</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Purok</label>
+                            <input type="text" id="purok" required>
+                        </div>
+                        <div class="input-group">
+                            <label>House Number</label>
+                            <input type="text" id="house-number">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Landmarks (e.g. Near the blue gate)</label>
+                        <input type="text" id="landmarks" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Pin your location</label>
+                        <p class="hint">Drag the pin to your exact delivery location.</p>
+                        <div id="map"></div>
+                        <input type="hidden" id="map-lat">
+                        <input type="hidden" id="map-lng">
+                    </div>
+
+                    <button type="submit" class="primary-btn checkout-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
